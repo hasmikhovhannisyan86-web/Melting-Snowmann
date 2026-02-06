@@ -10,8 +10,25 @@ def get_random_word():
     return WORDS[random.randint(0, len(WORDS) - 1)]
 
 
+def get_valid_input():
+    """Prompts the user for a valid single letter input."""
+    while True:
+        guess = input("Guess a letter: ").lower()
+
+        if len(guess) != 1:
+            print("Please enter only one character!")
+            continue
+
+        if not guess.isalpha():
+            print("Please enter a letter (a-z)!")
+            continue
+
+        return guess
+
+
 def display_game_state(mistakes, secret_word, guessed_letters):
     """Displays the current stage and the secret word with underscores."""
+    print("\n" + "="*40)
     print(STAGES[mistakes])
 
     # Display the word with underscores for unguessed letters
@@ -22,7 +39,10 @@ def display_game_state(mistakes, secret_word, guessed_letters):
         else:
             display_word += "_ "
     print("Word:", display_word)
-    print()
+
+    if guessed_letters:
+        print("Guessed letters:", ", ".join(sorted(guessed_letters)))
+    print("="*40)
 
 
 def play_game():
@@ -38,7 +58,7 @@ def play_game():
     while mistakes < max_mistakes:
         display_game_state(mistakes, secret_word, guessed_letters)
 
-        guess = input("Guess a letter: ").lower()
+        guess = get_valid_input()
 
         if guess in guessed_letters:
             print("You already guessed that letter!")
@@ -57,8 +77,10 @@ def play_game():
                     break
 
             if all_guessed:
+                print("\n" + "="*40)
                 print("Congratulations! You guessed the word:", secret_word)
                 print("You saved the snowman!")
+                print("="*40)
                 break
         else:
             print("Wrong guess!")
@@ -67,5 +89,23 @@ def play_game():
     # Check if player lost
     if mistakes == max_mistakes:
         display_game_state(mistakes, secret_word, guessed_letters)
+        print("\n" + "="*40)
         print("Game Over! The snowman melted completely.")
         print("The word was:", secret_word)
+        print("="*40)
+
+
+def main():
+    """Main function with replay option."""
+    while True:
+        play_game()
+
+        while True:
+            play_again = input("\nDo you want to play again? (yes/no): ").lower()
+            if play_again in ['yes', 'y', 'no', 'n']:
+                break
+            print("Please enter 'yes' or 'no'!")
+
+        if play_again in ['no', 'n']:
+            print("Thanks for playing! Goodbye!")
+            break

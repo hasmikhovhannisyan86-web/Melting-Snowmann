@@ -5,25 +5,53 @@ STAGES = [
       ___
      /___\\
      (o o)
+     ( > )
      ( : )
      ( : )
      """,
-     # Stage 1: Bottom part starts melting
+     # Stage 1: Bottom ball starts melting
      """
       ___
      /___\\
      (o o)
+     ( > )
      ( : )
+      ~
      """,
-     # Stage 2: Only the head remains
+     # Stage 2: Bottom ball melted
+     """
+      ___
+     /___\\
+     (o o)
+     ( > )
+      ~~
+     """,
+     # Stage 3: Middle ball melting
+     """
+      ___
+     /___\\
+     (o o)
+      ~~~
+     """,
+     # Stage 4: Only head with hat
      """
       ___
      /___\\
      (o o)
      """,
-     # Stage 3: Snowman completely melted
+     # Stage 5: Hat melting
      """
       ___
      /___\\
+     ( . )
+     """,
+     # Stage 6: Almost gone
+     """
+      ___
+      ~~~
+     """,
+     # Stage 7: Completely melted
+     """
+      ~~~
      """
 ]

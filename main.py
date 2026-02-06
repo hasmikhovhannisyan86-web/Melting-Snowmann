@@ -1,5 +1,5 @@
-from game_logic import play_game
+from game_logic import main
 
 
 if __name__ == "__main__":
-    play_game()
+    main()
